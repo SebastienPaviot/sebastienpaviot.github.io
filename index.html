@@ -35,6 +35,8 @@
   }
 }
 </script>
+<!-- Anonymous visit counting (GoatCounter): no cookies, no personal data. -->
+<script data-goatcounter="https://sebpaviot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root { color-scheme: light dark; --bg:#f6f7fb; --fg:#172026; --muted:#55606b; --line:#d5dae3; --accent:#0b6f6a; --strip:#e6eef0; }
 @media (prefers-color-scheme: dark) { :root { --bg:#11151a; --fg:#e8edf2; --muted:#a2adb9; --line:#2c343d; --accent:#5ad0c6; --strip:#19232a; } }
@@ -74,6 +76,7 @@ h2 { font-size:1.75rem; letter-spacing:-.015em; }
 .writing time { color:var(--muted); font-variant-numeric:tabular-nums; }
 .more { margin-top:1.1rem; }
 footer { margin-top:clamp(3rem, 7vw, 5rem); padding:1.75rem 0 2.5rem; border-top:1px solid var(--line); color:var(--muted); }
+.note { margin-top:.5rem; font-size:.9375rem; }
 
 @media (max-width:44rem) {
   body { font-size:1rem; }
@@ -96,7 +99,7 @@ footer { margin-top:clamp(3rem, 7vw, 5rem); padding:1.75rem 0 2.5rem; border-top
   </ul>
 </header>
 
-<div class="strip"><p class="wrap" id="measure">This page has no framework, no tracker and no web font, so it loads fast.</p></div>
+<div class="strip"><p class="wrap" id="measure">This page has no framework, no cookies and no web font, so it loads fast.</p></div>
 
 <main class="wrap">
   <section aria-labelledby="projects">
@@ -144,10 +147,10 @@ footer { margin-top:clamp(3rem, 7vw, 5rem); padding:1.75rem 0 2.5rem; border-top
   </section>
 </main>
 
-<footer><p class="wrap">To get in touch, write to me on <a href="https://www.linkedin.com/in/sebastien-paviot-6a522a3">LinkedIn</a>.</p></footer>
+<footer><p class="wrap">To get in touch, write to me on <a href="https://www.linkedin.com/in/sebastien-paviot-6a522a3">LinkedIn</a>.</p><p class="wrap note">Visits are counted anonymously with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data.</p></footer>
 
 <script>
-// The page measures itself with the browser's own timings. Nothing is sent anywhere.
+// The page measures itself with the browser's own timings. These numbers are not sent anywhere.
 // On a fast connection, 'load' can fire before the first paint: wait for both.
 const loaded = new Promise(done => addEventListener('load', () => setTimeout(done, 0)));
 const painted = new Promise(done => new PerformanceObserver(list => {
@@ -165,7 +168,7 @@ Promise.all([painted, loaded]).then(([paint]) => {
   const bold = text => Object.assign(document.createElement('b'), { textContent: text });
   document.getElementById('measure').replaceChildren('This page ',
     ...(ms > 0 && !hidden ? ['showed up in ', bold(ms + ' ms'), ' on your device and '] : []),
-    'weighs ', bold(kb + ' KB'), ', images included. No framework, no tracker.');
+    'weighs ', bold(kb + ' KB'), ', images included. No framework, no cookies.');
 });
 </script>
 </body>
